@@ -197,9 +197,14 @@ public:
     void setVSync(bool enabled);
 
     /**
-     * Get the native window handle (platform-specific).
+     * Get the native window handle (SDL_Window*).
      */
     void* getNativeHandle() const { return m_window; }
+
+    /**
+     * Get the native renderer handle (SDL_Renderer*).
+     */
+    void* getRendererHandle() const { return m_renderer; }
 
 private:
     Renderer() = default;

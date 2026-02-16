@@ -83,8 +83,8 @@ bool Engine::initializeSubsystems() {
     }
 
     // Set logical size for resolution independence
-    // Original MCG was 640x480 or 800x600, we scale up
-    renderer.setLogicalSize(800, 600);
+    // Original MCG was 640x480
+    renderer.setLogicalSize(640, 480);
 
     std::cout << "Engine: Subsystems initialized\n";
     return true;
@@ -175,14 +175,12 @@ void Engine::processFrame() {
             m_quitRequested = true;
             return;
         }
-        if (event.type == SDL_KEYDOWN) {
-            if (event.key.keysym.sym == SDLK_ESCAPE) {
-                m_quitRequested = true;
-                return;
-            }
-            if (event.key.keysym.sym == SDLK_F11) {
-                Renderer::instance().toggleFullscreen();
-            }
+        if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_F11) {
+            Renderer::instance().toggleFullscreen();
+        }
+        // Forward event to per-event callback
+        if (m_sdlEventCallback) {
+            m_sdlEventCallback(&event);
         }
     }
 #endif
@@ -204,25 +202,8 @@ void Engine::processFrame() {
     if (!m_headless) {
         auto& renderer = Renderer::instance();
         renderer.beginFrame();
+        renderer.clear({0, 0, 0, 255});
 
-        // Clear with dark blue
-        renderer.clear({20, 30, 50, 255});
-
-        // Draw a simple test pattern
-        renderer.setDrawColor({100, 150, 200, 255});
-        renderer.drawRect({50, 50, 200, 100});
-
-        renderer.setDrawColor({200, 100, 100, 255});
-        renderer.drawRectOutline({300, 200, 150, 150});
-
-        renderer.setDrawColor({100, 200, 100, 255});
-        renderer.drawLine(400, 100, 600, 300);
-
-        // Draw FPS counter area
-        renderer.setDrawColor({50, 50, 50, 200});
-        renderer.drawRect({10, 10, 100, 25});
-
-        // Call custom render callback
         if (m_renderCallback) {
             m_renderCallback();
         }

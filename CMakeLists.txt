@@ -142,6 +142,7 @@ add_library(mcgng_graphics STATIC
     src/graphics/palette.cpp
     src/graphics/terrain.cpp
     src/graphics/ui.cpp
+    src/graphics/game_screen.cpp
 )
 
 target_include_directories(mcgng_graphics PUBLIC

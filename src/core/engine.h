@@ -29,6 +29,7 @@ enum class EngineState {
 using UpdateCallback = std::function<void(float deltaTime)>;
 using RenderCallback = std::function<void()>;
 using EventCallback = std::function<bool()>;  // Return false to quit
+using SDLEventCallback = std::function<void(const void* event)>; // Per-event callback (SDL_Event*)
 
 /**
  * Engine initialization options.
@@ -113,6 +114,11 @@ public:
     void setEventCallback(EventCallback callback) { m_eventCallback = std::move(callback); }
 
     /**
+     * Set per-SDL-event callback (receives each SDL_Event before engine processes it).
+     */
+    void setSDLEventCallback(SDLEventCallback callback) { m_sdlEventCallback = std::move(callback); }
+
+    /**
      * Get delta time from last frame.
      */
     float getDeltaTime() const { return m_deltaTime; }
@@ -169,6 +175,7 @@ private:
     UpdateCallback m_updateCallback;
     RenderCallback m_renderCallback;
     EventCallback m_eventCallback;
+    SDLEventCallback m_sdlEventCallback;
 
     // Headless mode (no graphics)
     bool m_headless = false;
